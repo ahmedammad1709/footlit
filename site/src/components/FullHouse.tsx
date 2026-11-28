@@ -13,8 +13,8 @@ export function FullHouse() {
   const [on, setOn] = useState(false);
 
   const total = parseInt(String(site.chromeUsers), 10);
-  // one seat per install up to 100, then one seat per 5, 10 or 25 installs so the map stays a size you can take in
-  const per = total <= 100 ? 1 : total <= 300 ? 5 : total <= 600 ? 10 : 25;
+  // one seat per install up to 100, then one seat per 5, 10, 20 or 50 installs so the map stays a size you can take in
+  const per = total <= 100 ? 1 : total <= 300 ? 5 : total <= 600 ? 10 : total <= 1200 ? 20 : 50;
   const seats = Number.isFinite(total) && total > 0 ? Math.round(total / per) : 0;
 
   useEffect(() => {
